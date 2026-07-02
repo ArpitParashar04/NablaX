@@ -1,0 +1,143 @@
+PS C:\Users\paras\OneDrive\4by5\Data_Analytics\DL_from_scratch> & "C:\Program Files\Python313\python.exe" c:/Users/paras/OneDrive/4by5/Data_Analytics/DL_from_scratch/test_nablax.py
+
+========================================================================
+SECTION 1: Tensor Operations — Forward Pass
+========================================================================
+  [PASS] Add element-wise                                           max=0.00e+00  mean=0.00e+00  433.5ms  
+  [PASS] Add broadcast (3D+2D)                                      max=0.00e+00  mean=0.00e+00  0.3ms  
+  [PASS] Add scalar                                                 max=0.00e+00  mean=0.00e+00  0.2ms  
+  [PASS] Subtraction                                                max=0.00e+00  mean=0.00e+00  4.4ms  
+  [PASS] Negation                                                   max=0.00e+00  mean=0.00e+00  2.5ms  
+  [PASS] Multiply element-wise                                      max=0.00e+00  mean=0.00e+00  2.7ms  
+  [PASS] Multiply scalar                                            max=0.00e+00  mean=0.00e+00  0.5ms  
+  [PASS] Division                                                   max=5.55e-17  mean=5.78e-18  2.0ms  
+  [PASS] Power int exponent                                         max=0.00e+00  mean=0.00e+00  1.2ms  
+  [PASS] Power float exponent                                       max=1.11e-16  mean=1.39e-17  6.0ms  
+  [PASS] Power negative exponent                                    max=0.00e+00  mean=0.00e+00  0.9ms  
+  [PASS] MatMul 2D                                                  max=2.22e-16  mean=3.47e-17  10.7ms  
+  [PASS] MatMul 3D batched                                          max=8.88e-16  mean=1.04e-16  10.1ms  
+  [PASS] MatMul 4D batched                                          max=8.88e-16  mean=9.45e-17  0.5ms  
+  [PASS] Sum global                                                 max=1.78e-15  mean=1.78e-15  3.0ms  
+  [PASS] Mean axis=-1 keepdims=True                                 max=6.94e-17  mean=1.39e-17  3.1ms  
+  [PASS] Mean axis=0 keepdims=False                                 max=0.00e+00  mean=0.00e+00  0.4ms  
+  [PASS] Reshape 2x3x4->6x4                                         max=0.00e+00  mean=0.00e+00  1.9ms  
+  [PASS] Reshape 3x4->12                                            max=0.00e+00  mean=0.00e+00  0.3ms  
+  [PASS] Transpose 2D                                               max=0.00e+00  mean=0.00e+00  0.8ms  
+  [PASS] Transpose 4D                                               max=0.00e+00  mean=0.00e+00  0.2ms  
+  [PASS] Transpose 3D                                               max=0.00e+00  mean=0.00e+00  0.2ms  
+  [PASS] Indexing 1D index                                          max=0.00e+00  mean=0.00e+00  5.9ms  
+  [PASS] Indexing 2D batch index                                    max=0.00e+00  mean=0.00e+00  0.4ms  
+  [PASS] Exp                                                        max=0.00e+00  mean=0.00e+00  3.8ms  
+  [PASS] Log                                                        max=1.76e-12  mean=1.02e-12  2.9ms  
+  [FAIL] Std axis=-1 biased                                         max=1.05e-05  mean=7.29e-06  3.8ms  biased std ddof=0
+
+========================================================================
+SECTION 2: Activations — Forward Pass
+========================================================================
+  [PASS] Tanh                                                       max=1.11e-16  mean=9.25e-18  1.7ms  
+  [PASS] Softmax 1D                                                 max=1.39e-17  mean=3.04e-18  4.5ms  
+  [PASS] Softmax 2D rows sum to 1                                   max=5.55e-17  mean=8.36e-18  3.0ms  
+  [PASS] Softmax 4D attention shape                                 max=1.11e-16  mean=1.44e-17  0.6ms  
+  [PASS] Softmax numerical stability                                max=5.55e-17  mean=1.62e-17  0.3ms  large logits
+  [PASS] Softmax rows sum to exactly 1                              max=2.22e-16  mean=2.22e-16  0.3ms  row sums=1
+
+========================================================================
+SECTION 3: Autograd — Backward Pass (Gradient Correctness)
+========================================================================
+  [PASS] Grad: Add                                                  max=0.00e+00  mean=0.00e+00  25.3ms  
+  [PASS] Grad: Sub                                                  max=0.00e+00  mean=0.00e+00  1.6ms  
+  [PASS] Grad: Mul                                                  max=0.00e+00  mean=0.00e+00  3.6ms  
+  [PASS] Grad: Div                                                  max=0.00e+00  mean=0.00e+00  2.5ms  
+  [PASS] Grad: Pow (x^3)                                            max=0.00e+00  mean=0.00e+00  0.8ms  
+  [PASS] Grad: MatMul 2D                                            max=4.44e-16  mean=1.11e-16  6.6ms  
+  [PASS] Grad: MatMul 3D batched                                    max=0.00e+00  mean=0.00e+00  4.7ms  
+  [PASS] Grad: MatMul 4D batched                                    max=0.00e+00  mean=0.00e+00  0.8ms  
+  [PASS] Grad: Sum                                                  max=0.00e+00  mean=0.00e+00  0.3ms  
+  [PASS] Grad: Mean                                                 max=0.00e+00  mean=0.00e+00  1.7ms  
+  [PASS] Grad: Tanh                                                 max=0.00e+00  mean=0.00e+00  4.4ms  
+  [PASS] Grad: Exp                                                  max=0.00e+00  mean=0.00e+00  0.6ms  
+  [PASS] Grad: Log                                                  max=2.24e-12  mean=7.21e-13  1.8ms  
+  [PASS] Grad: Softmax (full Jacobian)                              max=1.80e-16  mean=2.96e-17  4.1ms  
+  [PASS] Grad: Reshape                                              max=0.00e+00  mean=0.00e+00  0.7ms  
+  [PASS] Grad: Indexing (repeat idx)                                max=0.00e+00  mean=0.00e+00  5.4ms  duplicate idx
+  [PASS] Grad: Chain matmul→add→tanh                                max=3.33e-16  mean=1.57e-16  1.2ms  matmul+add+tanh
+  [PASS] Grad: Broadcast add                                        max=0.00e+00  mean=0.00e+00  1.5ms  grad a and b
+
+========================================================================
+SECTION 4: Neural Network Modules — Forward + Gradient
+========================================================================
+  [PASS] Linear forward                                             max=8.88e-16  mean=1.34e-16  9.5ms  
+  [PASS] Linear grad (weight)                                       max=0.00e+00  mean=0.00e+00  1.9ms  W grad vs x@W
+  [PASS] LayerNorm forward                                          max=4.44e-16  mean=4.89e-17  5.6ms  
+  [PASS] LayerNorm grad                                             max=2.22e-16  mean=2.50e-17  3.3ms  
+  [PASS] Tanh module                                                max=1.11e-16  mean=1.11e-17  0.9ms  
+  [PASS] Positional Encoding                                        max=0.00e+00  mean=0.00e+00  0.8ms  
+  [PASS] Sequential forward shape                                   max=0.00e+00  mean=0.00e+00  0.6ms  shape=(3, 2)
+
+========================================================================
+SECTION 5: Attention Modules — Shape & Output Correctness
+========================================================================
+  [PASS] MultiHead Attention shape                                  max=0.00e+00  mean=0.00e+00  0.3ms  shape=(2, 6, 8)
+  [PASS] MultiHead Attention no NaN                                 max=0.00e+00  mean=0.00e+00  1.1ms  no NaN/Inf
+  [PASS] Masked Attention shape                                     max=0.00e+00  mean=0.00e+00  2.5ms  shape=(2, 5, 8)
+  [PASS] Masked MultiHead Attention shape                           max=0.00e+00  mean=0.00e+00  0.5ms  shape=(2, 6, 8)
+  [PASS] Masked MHA causal masking (finite)                         max=0.00e+00  mean=0.00e+00  0.7ms  finite outputs
+  [PASS] Cross Attention shape                                      max=0.00e+00  mean=0.00e+00  0.4ms  shape=(2, 5, 8)
+  [PASS] Encoder block shape                                        max=0.00e+00  mean=0.00e+00  0.8ms  shape=(2, 6, 8)
+  [PASS] Decoder block shape                                        max=0.00e+00  mean=0.00e+00  1.3ms  shape=(2, 6, 8)
+  [PASS] Transformer Nx=1 shape                                     max=0.00e+00  mean=0.00e+00  3.2ms  shape=(2, 5, 50)
+  [PASS] Transformer Nx=2 shape                                     max=0.00e+00  mean=0.00e+00  2.6ms  shape=(2, 4, 20)
+  [PASS] Encoder backward (finite grads)                            max=0.00e+00  mean=0.00e+00  5.7ms  grad finite
+  [PASS] Decoder backward (finite grads)                            max=0.00e+00  mean=0.00e+00  2.5ms  grad finite
+
+========================================================================
+SECTION 6: Loss Functions
+========================================================================
+  [PASS] MSE Loss forward                                           max=0.00e+00  mean=0.00e+00  2.8ms  
+  [PASS] MSE Loss gradient                                          max=0.00e+00  mean=0.00e+00  2.3ms  
+  [PASS] CrossEntropy forward                                       max=5.41e-08  mean=5.41e-08  4.7ms  
+  [PASS] CrossEntropy gradient                                      max=2.78e-17  mean=3.62e-18  3.0ms  
+  [PASS] CrossEntropy numerical stability                           max=0.00e+00  mean=0.00e+00  0.2ms  val=0.4076
+  [PASS] CrossEntropy: confident < uniform loss                     max=0.00e+00  mean=0.00e+00  0.3ms  confident=0.000 < uniform=1.609
+
+========================================================================
+SECTION 7: Optimizer — SGD
+========================================================================
+  [PASS] SGD single step                                            max=0.00e+00  mean=0.00e+00  0.2ms  
+  [PASS] SGD multi-step accumulation                                max=0.00e+00  mean=0.00e+00  0.1ms  5 steps
+  [PASS] Zero grad                                                  max=0.00e+00  mean=0.00e+00  0.3ms  cleared
+  [PASS] SGD vs PyTorch SGD                                         max=0.00e+00  mean=0.00e+00  2883.3ms  vs torch.optim.SGD
+
+========================================================================
+SECTION 8: End-to-End Training
+========================================================================
+  [PASS] E2E: MLP trains on XOR                                     max=0.00e+00  mean=0.00e+00  40.2ms  2.1383->0.0230
+  [PASS] E2E: CrossEntropy classifier trains                        max=0.00e+00  mean=0.00e+00  6.3ms  2.885->1.737
+  [PASS] E2E: Transformer forward+backward                          max=0.00e+00  mean=0.00e+00  8.0ms  loss finite, 4.179->4.104
+
+========================================================================
+SECTION 9: Parametric Stress Tests
+========================================================================
+  [PASS] Fwd ops: 12 shapes × 12 ops = 144 cases  pass=144 fail=0  max_err=3.55e-15  28.8ms
+  [PASS] Grad ops: 5 shapes × (5+log) = 30 cases  pass=30 fail=0  max_err=3.90e-12  14.1ms
+  [PASS] MatMul shapes: 6 pairs  pass=6 fail=0  max_err=1.33e-15  2.1ms
+  [PASS] Softmax normalization: 5 shapes  pass=5 fail=0  0.8ms
+
+========================================================================
+NABLAX FRAMEWORK VALIDATION — FINAL SUMMARY
+========================================================================
+  Named tests         :   83   (pass=82  fail=1)
+  Parametric fwd      :  144   (pass=144  fail=0)
+  Parametric grad     :   30   (pass=30  fail=0)
+  MatMul shapes       :    6   (pass=6  fail=0)
+  Softmax norm checks :    5   (pass=5  fail=0)
+  ──────────────────────────────────────────────────
+  TOTAL CASES         : 268
+  PASS RATE           : 267/268  (99.6%)
+
+  Tolerances  →  Forward: 1e-06  |  Gradient: 1e-05  |  Optimizer: 1e-06
+
+  FAILED NAMED TESTS:
+    ✗ Std axis=-1 biased  max_err=1.05e-05  note=biased std ddof=0
+========================================================================
+PS C:\Users\paras\OneDrive\4by5\Data_Analytics\DL_from_scratch> & "C:\Program Files\Python313\python.exe" c:/Users/paras/OneDrive/4by5/Data_Analytics/DL_from_scratch/test_minigpt.py

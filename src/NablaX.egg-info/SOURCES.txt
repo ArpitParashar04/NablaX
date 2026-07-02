@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/NablaX.egg-info/PKG-INFO
+src/NablaX.egg-info/SOURCES.txt
+src/NablaX.egg-info/dependency_links.txt
+src/NablaX.egg-info/requires.txt
+src/NablaX.egg-info/top_level.txt
+src/nablax/__init__.py
+src/nablax/core/__init__.py
+src/nablax/core/tensor.py
+src/nablax/nn/__init__.py
+src/nablax/nn/attention.py
+src/nablax/nn/layers.py
+src/nablax/optim/__init__.py
+src/nablax/optim/optimizers.py
